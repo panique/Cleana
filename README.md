@@ -5,9 +5,14 @@
 <p align="center">Free up gigabytes of developer junk on your Mac: build output, caches, old simulators and app leftovers, reviewed before anything is removed.</p>
 
 <p align="center">
-  <a href="https://github.com/onmyway133/Cleana/releases/latest/download/Cleana.dmg"><b>Download Cleana</b></a>
-  · macOS 26 or later
+  <b>macOS 15 Sequoia or later</b> · <a href="#building-for-macos-15-sequoia">Build from source</a>
 </p>
+
+> [!NOTE]
+> This is a fork of [onmyway133/Cleana](https://github.com/onmyway133/Cleana) that also runs on
+> macOS 15 Sequoia. On macOS 26 it keeps the Liquid Glass look. The
+> [original download](https://github.com/onmyway133/Cleana/releases/latest/download/Cleana.dmg)
+> needs macOS 26 or later.
 
 <p align="center"><img src="images/main.webp" alt="Smart Scan finding developer junk across Xcode, JavaScript, Go, Rust and more"></p>
 
@@ -63,7 +68,9 @@ open build/DD/Build/Products/Release/Cleana.app
 
 ## Updates
 
-Cleana checks for updates on its own. You can also download the latest version from
+Cleana checks the original project's update feed on its own. Those releases need macOS 26, so on
+Sequoia no update is offered: pull this fork and build again to update. On macOS 26 you can also
+download the latest original version from
 [Releases](https://github.com/onmyway133/Cleana/releases/latest).
 
 ## Feedback and contributing
