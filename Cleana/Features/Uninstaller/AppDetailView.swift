@@ -63,7 +63,7 @@ struct AppDetailView: View {
             } label: {
                 Label(store.isUninstalling ? "Uninstalling…" : "Uninstall \(store.selectedSize.byteText)", systemSymbol: .xmarkBinFill)
             }
-            .buttonStyle(.glassProminent)
+            .glassProminentButtonStyle()
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .tint(.red)
@@ -118,11 +118,11 @@ struct AppDetailView: View {
             }
             Spacer()
             Button("Open Settings") { FullDiskAccess.openSettings() }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(14)
-        .glassEffect(.regular.tint(.orange.opacity(0.12)), in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular.tint(.orange.opacity(0.12)), in: .rect(cornerRadius: 18))
     }
 }
 
@@ -143,7 +143,7 @@ private struct OutcomeView: View {
                 failureSummary
             }
             Button("Done", systemSymbol: .checkmark, action: done)
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
         }
@@ -161,13 +161,13 @@ private struct OutcomeView: View {
                 .accessibilityHidden(true)
             Text("^[\(outcome.failures.count) item](inflect: true) couldn't be removed")
             Button("Show Details") { showsFailures = true }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(.leading, 14)
         .padding(.trailing, 6)
         .padding(.vertical, 6)
-        .glassEffect(.regular.tint(.orange.opacity(0.12)), in: .capsule)
+        .compatGlassEffect(.regular.tint(.orange.opacity(0.12)), in: .capsule)
     }
 }
 
@@ -196,7 +196,7 @@ private struct FailuresSheet: View {
             HStack {
                 Spacer()
                 Button("Done") { dismiss() }
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .buttonBorderShape(.capsule)
                     .keyboardShortcut(.defaultAction)
             }
@@ -215,11 +215,11 @@ private struct FailuresSheet: View {
                 .foregroundStyle(.secondary)
             Spacer()
             Button("Open Settings") { FullDiskAccess.openSettings() }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(12)
-        .glassEffect(.regular.tint(.orange.opacity(0.12)), in: .rect(cornerRadius: 16))
+        .compatGlassEffect(.regular.tint(.orange.opacity(0.12)), in: .rect(cornerRadius: 16))
     }
 }
 
@@ -251,7 +251,7 @@ private struct FailureRow: View {
                 NSWorkspace.shared.activateFileViewerSelecting([failure.url])
             }
             .labelStyle(.iconOnly)
-            .buttonStyle(.glass)
+            .glassButtonStyle()
             .buttonBorderShape(.circle)
             .help("Show in Finder")
         }

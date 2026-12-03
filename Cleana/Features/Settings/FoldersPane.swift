@@ -25,11 +25,11 @@ struct FoldersPane: View {
             Section {
                 HStack {
                     Button("Add Folder…", systemSymbol: .plus, action: add)
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                     Button("Reset to Defaults", systemSymbol: .arrowCounterclockwise) {
                         settings.projectRootsText = ""
                     }
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
                 }
                 .buttonBorderShape(.capsule)
             }
@@ -73,7 +73,7 @@ private struct FolderRow: View {
             }
             Spacer()
             Button(action: remove) { Image(systemSymbol: .minus) }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(.small)
                 .opacity(isHovered ? 1 : 0.4)

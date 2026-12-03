@@ -70,11 +70,11 @@ struct GroupView: View {
                 .foregroundStyle(.secondary)
             Spacer()
             Button("Scan", systemSymbol: .magnifyingglass) { store.scan(group.categories) }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(14)
-        .glassEffect(.regular, in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
     }
 }
 

@@ -57,7 +57,7 @@ struct StorageView: View {
             }
             Spacer()
             Button("Refresh", systemSymbol: .arrowClockwise) { storage.refresh() }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
                 .help("Check disk space again")
@@ -120,7 +120,7 @@ struct VolumeCard: View {
             }
         }
         .padding(isHero ? 22 : 18)
-        .glassEffect(.regular, in: .rect(cornerRadius: 20))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .contain)
     }
 
@@ -137,19 +137,19 @@ struct VolumeCard: View {
         HStack(spacing: 8) {
             if isHero, let freeUpSpace {
                 Button("Free Up Space", systemSymbol: .sparkles, action: freeUpSpace)
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .buttonBorderShape(.capsule)
             }
             Button("Show in Finder", systemSymbol: .folder) { NSWorkspace.shared.open(volume.url) }
                 .labelStyle(.iconOnly)
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.circle)
                 .help("Show in Finder")
             if let eject {
                 Button(action: eject) {
                     Label("Eject", systemSymbol: .ejectFill).labelStyle(.iconOnly)
                 }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.circle)
                 .help("Eject \(volume.name)")
             }

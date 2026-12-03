@@ -25,7 +25,7 @@ struct TargetCard: View {
                 .padding(8)
             }
         }
-        .glassEffect(.regular, in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
         .animation(.smooth(duration: 0.25), value: isExpanded)
     }
 

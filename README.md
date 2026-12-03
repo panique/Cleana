@@ -48,6 +48,19 @@ before you pick what goes.
   <img src="images/uninstall.webp" width="720" alt="Uninstaller listing an app's files, preferences and web data">
 </p>
 
+## Building for macOS 15 Sequoia
+
+This fork runs on macOS 15 and later. Liquid Glass is used on macOS 26 and falls back to materials
+and bordered buttons on Sequoia (see `Cleana/Library/Views/GlassCompat.swift`). The Xcode project
+is generated from `project.yml`, because the upstream `project.xcproj` format needs a newer Xcode
+than Sequoia can run:
+
+```bash
+xcodegen generate
+xcodebuild -project Cleana.xcodeproj -scheme Cleana -configuration Release -derivedDataPath build/DD build
+open build/DD/Build/Products/Release/Cleana.app
+```
+
 ## Updates
 
 Cleana checks for updates on its own. You can also download the latest version from

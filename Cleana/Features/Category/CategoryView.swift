@@ -98,11 +98,11 @@ struct CategoryView: View {
                 .foregroundStyle(.secondary)
             Spacer()
             Button("Scan", systemSymbol: .magnifyingglass) { store.scan(category) }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(14)
-        .glassEffect(.regular, in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
     }
 
     private var projectsHint: some View {
@@ -149,7 +149,7 @@ private struct CleanFailuresSheet: View {
             HStack {
                 Spacer()
                 Button("Done") { dismiss() }
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .buttonBorderShape(.capsule)
                     .keyboardShortcut(.defaultAction)
             }

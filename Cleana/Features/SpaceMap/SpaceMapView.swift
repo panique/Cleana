@@ -46,7 +46,7 @@ struct SpaceMapView: View {
             Spacer()
             if store.phase != .scanning {
                 Button(store.root == nil ? "Scan" : "Rescan", systemSymbol: .arrowClockwise, action: store.scan)
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .buttonBorderShape(.capsule)
             }
         }
@@ -98,7 +98,7 @@ struct SpaceMapView: View {
             Text("Big tiles take the most space. Red ones haven't changed in a long time.")
                 .foregroundStyle(.secondary)
             Button("Scan", systemSymbol: .arrowClockwise, action: store.scan)
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
         }
@@ -114,7 +114,7 @@ struct SpaceMapView: View {
                 .font(.callout)
             Spacer(minLength: 8)
             Button("Open Settings", action: FullDiskAccess.openSettings)
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(12)
@@ -220,7 +220,7 @@ struct TreemapView: View {
             .lineLimit(1)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .glassEffect(.regular, in: .capsule)
+            .compatGlassEffect(.regular, in: .capsule)
             .padding(10)
             .allowsHitTesting(false)
         }

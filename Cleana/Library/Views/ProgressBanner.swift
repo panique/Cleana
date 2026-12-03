@@ -31,7 +31,7 @@ struct ProgressBanner: View {
                 Spacer(minLength: 8)
                 if let stop {
                     Button("Stop", systemSymbol: .stopFill, action: stop)
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                         .buttonBorderShape(.capsule)
                         .help("Stop after the current item (⌘.)")
                 }
@@ -55,7 +55,7 @@ struct ProgressBanner: View {
             }
         }
         .padding(14)
-        .glassEffect(.regular.tint(.red.opacity(0.08)), in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular.tint(.red.opacity(0.08)), in: .rect(cornerRadius: 18))
         .animation(.smooth, value: fraction)
         .accessibilityElement(children: .combine)
     }
@@ -81,14 +81,14 @@ struct ResultBanner: View {
             Spacer(minLength: 8)
             if failureCount > 0, let showFailures {
                 Button("Show Details", action: showFailures)
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
                     .buttonBorderShape(.capsule)
             }
             Button("Done", systemSymbol: .checkmark, action: done)
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .buttonBorderShape(.capsule)
         }
         .padding(14)
-        .glassEffect(.regular.tint((failureCount > 0 ? Color.orange : .green).opacity(0.1)), in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular.tint((failureCount > 0 ? Color.orange : .green).opacity(0.1)), in: .rect(cornerRadius: 18))
     }
 }

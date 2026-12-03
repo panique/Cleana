@@ -74,7 +74,7 @@ struct OrbView: View {
         .compositingGroup()
         .blur(radius: size * 0.05)
         .clipShape(.circle)
-        .glassEffect(.clear, in: .circle)
+        .compatGlassEffect(.clear, in: .circle)
         .shadow(color: mode.palette[0].opacity(0.4), radius: size * 0.08, y: size * 0.04)
     }
 

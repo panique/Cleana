@@ -1,0 +1,99 @@
+# XcodeGen spec that produces a classic Cleana.xcodeproj/project.pbxproj.
+#
+# Upstream only ships the new `project.xcproj` format, which Xcode 26.3 (the newest Xcode that
+# runs on macOS 15 Sequoia) cannot open. Regenerate with:  xcodegen generate
+name: Cleana
+
+options:
+  bundleIdPrefix: com.indiegoodies
+  deploymentTarget:
+    macOS: "15.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    majorVersion: 2.0.0
+  LaunchAtLogin-modern:
+    url: https://github.com/sindresorhus/LaunchAtLogin-modern
+    majorVersion: 1.1.0
+  SFSafeSymbols:
+    url: https://github.com/SFSafeSymbols/SFSafeSymbols
+    majorVersion: 7.0.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    majorVersion: 2.6.0
+  sumflare-sdk:
+    url: https://github.com/onmyway133/sumflare-sdk
+    branch: main
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    MARKETING_VERSION: 1.5.0
+    CURRENT_PROJECT_VERSION: "12"
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CLANG_WARN_UNGUARDED_AVAILABILITY: YES_AGGRESSIVE
+    # Sign to run locally. Set DEVELOPMENT_TEAM / CODE_SIGN_IDENTITY to your own to distribute.
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  Cleana:
+    type: application
+    platform: macOS
+    sources:
+      - path: Cleana
+        excludes:
+          - Info.plist
+          - Cleana.entitlements
+    dependencies:
+      - package: KeyboardShortcuts
+      - package: LaunchAtLogin-modern
+        product: LaunchAtLogin
+      - package: SFSafeSymbols
+      - package: Sparkle
+      - package: sumflare-sdk
+        product: Sumflare
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Cleana/Cleana.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+        # Off for "Sign to Run Locally": with the hardened runtime, dyld only loads frameworks from the
+        # same team, and ad-hoc signatures have none, so Sparkle.framework fails to load at launch.
+        # Turn it back on together with your own DEVELOPMENT_TEAM when signing for distribution.
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        INFOPLIST_FILE: Cleana/Info.plist
+        LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/../Frameworks"]
+        OTHER_SWIFT_FLAGS: -DSTANDALONE
+        PRODUCT_BUNDLE_IDENTIFIER: com.indiegoodies.MacCleaner
+        PRODUCT_NAME: Cleana
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+
+  CleanaTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [CleanaTests]
+    dependencies:
+      - target: Cleana
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.indiegoodies.MacCleanerTests
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Cleana.app/Contents/MacOS/Cleana
+
+schemes:
+  Cleana:
+    build:
+      targets:
+        Cleana: all
+        CleanaTests: [test]
+    test:
+      targets: [CleanaTests]

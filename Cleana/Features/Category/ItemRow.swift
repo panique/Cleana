@@ -43,7 +43,7 @@ struct ItemRow: View {
                 ProgressView().controlSize(.small)
             } else if isHovered {
                 Button { reveal() } label: { Image(systemSymbol: .magnifyingglass) }
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
                     .buttonBorderShape(.circle)
                     .controlSize(.small)
                     .help("Show in Finder")

@@ -10,7 +10,7 @@ struct GeneralPane: View {
                 LaunchAtLogin.Toggle("Launch at login")
                 LabeledContent("Welcome tour") {
                     Button("Show Welcome") { WindowOpener.shared.show(id: WindowOpener.onboardingID) }
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                         .buttonBorderShape(.capsule)
                 }
             }
@@ -44,7 +44,7 @@ private struct UpdatesSection: View {
                 }
             LabeledContent("Version \(Bundle.main.appVersion)") {
                 Button("Check Now") { SparkleService.shared.checkForUpdates() }
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
                     .buttonBorderShape(.capsule)
             }
         }

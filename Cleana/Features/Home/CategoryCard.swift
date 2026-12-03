@@ -36,7 +36,7 @@ struct CategoryCard: View {
             .contentShape(.rect(cornerRadius: 20))
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
+        .compatGlassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
         .onHover { isHovered = $0 }
         .animation(.smooth(duration: 0.2), value: isHovered)
     }

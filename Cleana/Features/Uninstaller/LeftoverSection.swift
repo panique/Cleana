@@ -27,7 +27,7 @@ struct LeftoverSection: View {
             }
         }
         .padding(8)
-        .glassEffect(.regular, in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
     }
 
     private func isRemoving(_ item: Leftover) -> Bool {

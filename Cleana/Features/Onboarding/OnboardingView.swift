@@ -68,10 +68,10 @@ struct OnboardingView: View {
             PageDots(count: Page.allCases.count, current: page.rawValue)
             Spacer()
             Button(primaryTitle, action: next)
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .keyboardShortcut(.defaultAction)
         }
-        .buttonStyle(.glass)
+        .glassButtonStyle()
         .buttonBorderShape(.capsule)
         .controlSize(.large)
     }
@@ -172,7 +172,7 @@ private struct SetupPage: View {
                             .font(.callout.weight(.medium))
                     } else {
                         Button("Allow") { FullDiskAccess.openSettings() }
-                            .buttonStyle(.glass)
+                            .glassButtonStyle()
                             .buttonBorderShape(.capsule)
                     }
                 }

@@ -125,7 +125,7 @@ struct ReviewPage: View {
                 Spacer()
             }
             .padding(14)
-            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+            .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
         } else if store.hasScanned && store.items.isEmpty {
             HStack(spacing: 12) {
                 Image(systemSymbol: .checkmark)
@@ -135,7 +135,7 @@ struct ReviewPage: View {
                 Spacer()
             }
             .padding(14)
-            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+            .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
         } else if !store.items.isEmpty {
             list
         }
@@ -172,7 +172,7 @@ struct ReviewPage: View {
             }
         }
         .padding(10)
-        .glassEffect(.regular, in: .rect(cornerRadius: 18))
+        .compatGlassEffect(.regular, in: .rect(cornerRadius: 18))
     }
 }
 
@@ -208,7 +208,7 @@ private struct FailureList: View {
             HStack {
                 Spacer()
                 Button("Done") { dismiss() }
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .buttonBorderShape(.capsule)
                     .keyboardShortcut(.defaultAction)
             }

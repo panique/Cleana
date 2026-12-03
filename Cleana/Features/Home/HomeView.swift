@@ -77,26 +77,26 @@ struct HomeView: View {
     // MARK: - Actions
 
     private var actions: some View {
-        GlassEffectContainer(spacing: 12) {
+        CompatGlassEffectContainer(spacing: 12) {
             HStack(spacing: 12) {
                 switch store.phase {
                 case .idle:
                     Button("Scan", systemSymbol: .magnifyingglass) { store.scan() }
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                 case .scanning, .cleaning:
                     Button("Stop", systemSymbol: .stopFill) { store.cancel() }
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                 case .scanned:
                     Button("Clean \(store.selectedSize.byteText)", systemSymbol: .trashFill, action: requestClean)
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                         .disabled(store.selectedItems.isEmpty)
                     Button("Scan Again", systemSymbol: .arrowClockwise) { store.scan() }
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                 case .finished:
                     Button("Done", systemSymbol: .checkmark) { store.dismissFinished() }
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                     Button("Scan Again", systemSymbol: .arrowClockwise) { store.scan() }
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                 }
             }
             .controlSize(.extraLarge)
